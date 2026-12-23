@@ -1,0 +1,5 @@
+[project]
+name="constantine-mcp"
+version="1.0.0"
+description="Read-only fleet status and fault lookup for Constantine robotics. Never robot control: no motion, no actuation commands."
+requires-python=">=3.9"
