@@ -1,0 +1,9 @@
+# Constantine Robotics MCP (read-only)
+
+Read-only fleet status and fault lookup for Constantine robotics. Never robot control: no motion, no actuation commands.
+
+Free tier tools included. US$19/month Pro: hosted fleet dashboards/alerts (Stripe link coming; Constantine https://payhip.com/b/A96nj)
+
+Run: `python3 server.py` (stdio MCP, zero dependencies). Claude/Cursor config: command `python3`, args `["/path/to/constantine-mcp/server.py"]`.
+
+By Americo Simoes / OLYSSIPO. Support amexsimoes@gmail.com
