@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.SimoesCTT/constantine-mcp -->
+
 # Constantine Robotics MCP (read-only)
 
 Read-only fleet status and fault lookup for Constantine robotics. Never robot control: no motion, no actuation commands.
