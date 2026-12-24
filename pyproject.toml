@@ -1,5 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="constantine-mcp"
-version="1.0.0"
-description="Read-only fleet status and fault lookup for Constantine robotics. Never robot control: no motion, no actuation commands."
-requires-python=">=3.9"
+name = "constantine-mcp"
+version = "1.0.0"
+description = "Read-only Constantine fleet status and fault lookup. Never robot control."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+constantine-mcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]
