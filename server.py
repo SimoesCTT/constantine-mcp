@@ -7,7 +7,7 @@ def serve(name, tools, handlers):
         except: continue
         mid=req.get("id"); method=req.get("method","")
         if method=="initialize":
-            result={"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":name,"version":"1.0.0"}}
+            result={"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":name,"version":"1.1.0"}}
         elif method=="tools/list": result={"tools":tools}
         elif method=="tools/call":
             p=req.get("params",{}); fn=handlers.get(p.get("name"))
@@ -23,7 +23,7 @@ def serve(name, tools, handlers):
         if mid is not None: print(json.dumps({"jsonrpc":"2.0","id":mid,"result":result}),flush=True)
 
 import os
-FAULTS={"E_STOP":"Emergency stop engaged — inspect cell before reset","MOTOR_OVERTEMP":"Motor over temperature — check cooling/load","ENCODER_LOSS":"Encoder signal lost — check cabling","POSE_DRIFT":"Pose-graph drift above threshold — relocalise","BATTERY_LOW":"Battery below safe threshold — dock/charge","COMMS_TIMEOUT":"Controller comms timeout — check network"}
+FAULTS={"E_STOP":"Emergency stop engaged — inspect cell before reset","MOTOR_OVERTEMP":"Motor over temperature — check cooling/load","ENCODER_LOSS":"Encoder signal lost — check cabling","POSE_DRIFT":"Pose-graph drift above threshold — relocalise","BATTERY_LOW":"Battery below safe threshold — dock/charge","COMMS_TIMEOUT":"Controller comms timeout — check network","FALSE_LOOP_CLOSURE":"False loop closure suspected — Constantine 0.9.4 Huber robust kernel down-weights it; verify map before trusting pose","LOOP_CLOSURE_DOWNWEIGHTED":"Loop-closure edge down-weighted by robust kernel — inspect closure quality; read-only, no control action taken"}
 TOOLS=[
  {"name":"fleet_status","description":"Read-only Constantine fleet status from a local status JSON file if present, else template. No control.","inputSchema":{"type":"object","properties":{"status_path":{"type":"string"}}}},
  {"name":"fault_lookup","description":"Look up a Constantine fault code and recommended human action. Read-only.","inputSchema":{"type":"object","properties":{"code":{"type":"string"}},"required":["code"]}},
